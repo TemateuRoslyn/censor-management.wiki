@@ -59,3 +59,35 @@ def update_capteur(n, mul: int):
 ```
 
 _We therefore assume that in the function call (get_request("")), we must specify whether it is a simple sensor or whether it is a GPS sensor._
+
+### Accelerometers
+
+For each accelerometer, we will need:
+- In input of the multiplier and the [interval according to which one must recover (update the accelerometer).
+- On output, we just have the figure to update with the data retrieved via API.
+
+A little overview...
+For this component, what we do:
+The data that we collect, we put it in a table and display just the last 100.
+Therefore, we will just need a value each time.
+
+But if possible we review each time a table containing the data to display (we therefore leave the task to the server)
+
+```python 
+ @callback(
+    Output(acc_id, "figure"),
+    Input(interval, "n_intervals"),
+    Input(mul, "value"),
+)
+def update_catpteur(n, mul):
+    datas = get_request("/acc2/next")
+    x = [
+        datetime.now() + timedelta(seconds=i * UPDATE_INTERVAL)
+        for i in range(n + 1)
+    ]
+    if datas is not None:
+       value = datas["time "]
+       Y.append(int(float(mul) * value))
+       return create_figure(y=Y[-100:], x=x, name="Accélérometre")
+    return
+```
