@@ -112,3 +112,9 @@ We would like our return to be a DataFrame so that we can use Pandas to transfor
 In the notifications section, there will be no input data.
 
 But as output we would like to have an array of objects where each object will have the structure {time, type, title, description}
+
+
+
+
+
+_There are still parameters, I'm in the process of entering_
