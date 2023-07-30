@@ -1,4 +1,4 @@
-# Welcome to the censor-management wiki!
+# Welcome to the sensor-management wiki !
 
 
 ### Home
