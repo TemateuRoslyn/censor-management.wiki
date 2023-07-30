@@ -105,3 +105,10 @@ So we have an exhaustive list of inputs to consider.
 
 - Output:
 We would like our return to be a DataFrame so that we can use Pandas to transform to different data formats (CSV, JSON, XML or TXT) and also display the first 5 entries.
+
+
+### Notifications 
+
+In the notifications section, there will be no input data.
+
+But as output we would like to have an array of objects where each object will have the structure {time, type, title, description}
