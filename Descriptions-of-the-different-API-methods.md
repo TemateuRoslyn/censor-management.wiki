@@ -39,3 +39,21 @@ def update_analogique_input(n):
 ```
 
 _I suppose that in the request (get_request("/")) we must specify the analog input that we want to have its state._
+
+### Sensor
+For each sensor, it's a little simpler.
+- As input, we will just need its recovery interval as well as the multiplier.
+- As output, we need the value to which we have already applied the multiplication.
+
+```python
+@callback(
+    Output(capteur_id, "value"),
+    Input(capteur_interval, "n_intervals"),
+    Input(capteur_mul, "value"),
+    prevent_initial_call=True,
+)
+def update_capteur(n, mul: int):
+    datas = get_request("/acc2/next")
+    value: int = datas["time "]
+    return int(float(mul) * value)
+```
