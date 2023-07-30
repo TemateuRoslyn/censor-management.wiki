@@ -57,3 +57,5 @@ def update_capteur(n, mul: int):
     value: int = datas["time "]
     return int(float(mul) * value)
 ```
+
+_We therefore assume that in the function call (get_request("")), we must specify whether it is a simple sensor or whether it is a GPS sensor._
