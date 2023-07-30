@@ -91,3 +91,17 @@ def update_catpteur(n, mul):
        return create_figure(y=Y[-100:], x=x, name="Accélérometre")
     return
 ```
+
+### Data backups
+
+Regarding the backup of data, there will be several parameters to take into account. 
+
+- Entrance:
+1. The date range (Start date - End date) in YYYY, MM, DD format
+2. A collection of the list of sensors that we want to retrieve the history (In the form of a string array)
+3. The size of the data we want to retrieve, the size here is a positive integer.
+
+So we have an exhaustive list of inputs to consider.
+
+- Output:
+We would like our return to be a DataFrame so that we can use Pandas to transform to different data formats (CSV, JSON, XML or TXT) and also display the first 5 entries.
