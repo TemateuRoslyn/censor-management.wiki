@@ -25,4 +25,17 @@ Just the time interval with which to recover (09 - 10 seconds by default).
    Input("ai_interval", "n_intervals"),
    prevent_initial_call=True,
 )
+def update_analogique_input(n):
+    result_ai = get_request("/analogic-input")
+    etat = result_ai["etat"]
+    valeur = result_ai["valeur"]
+
+    return [
+       etat,
+       "NaN" if valeur == 0 else valeur,
+       "Inactif" if etat == False else "Actif",
+       "red" if etat == False else "green",
+    ]
 ```
+
+_I suppose that in the request (get_request("/")) we must specify the analog input that we want to have its state._
