@@ -1,7 +1,7 @@
 # Welcome to the sensor-management wiki !
 
 
-### Home
+### Analogics Inputs
 
 For each analog input, we will need:
 - Entrance :
